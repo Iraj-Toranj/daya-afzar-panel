@@ -1,0 +1,19 @@
+# محیط مجازی و کتابخانه‌ها
+venv/
+libs/
+__pycache__/
+*.pyc
+
+# داده‌های واقعی مغازه
+inventory*.xlsx
+backups/
+Daya_Export_*.xlsx
+Book1.xlsx
+~$*.xlsx
+
+# فایل‌های موقت
+*.bak
+*.tmp.xlsx
+.vscode/
+
+patch_*.py

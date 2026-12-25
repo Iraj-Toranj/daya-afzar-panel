@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت شرکت دایا افزار</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../static/style.css?v=10">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><i></i><b>پنل مدیریت</b><span>شرکت دایا افزار</span></div>
+    <nav role="tablist">
+      <button role="tab" data-tab="sale" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>ثبت فروش</span></button>
+      <button role="tab" data-tab="sales"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>فروش‌ها</span></button>
+      <button role="tab" data-tab="customers"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2.5.5 4 2.2 4 5"/></svg><span>مشتریان</span></button>
+      <button role="tab" data-tab="stock"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>موجودی</span></button>
+      
+      <button role="tab" data-tab="item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>افزودن کالا</span></button>
+      <button role="tab" data-tab="salers"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>فروشندگان</span></button>
+          <button role="tab" data-tab="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>تاریخچه</span></button>
+    <button role="tab" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7 7 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L13.5 2h-4L9 5a8 8 0 0 0-2.6 1.5L4 5.5 2 9l2 1.5a7 7 0 0 0 0 3L2 15l2 3.5 2.4-1A8 8 0 0 0 9 19l.5 3h4l.5-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5z"/></svg><span>تنظیمات</span></button></nav>
+  </aside>
+
+  <main>
+    <!-- ثبت فروش -->
+    <section id="tab-sale">
+      <h1 class="page-title" id="sale-title">ثبت فروش</h1>
+      <p class="page-sub">همه فیلدهای ستاره‌دار الزامی هستن. فیلدهای خاکستری خودکار پر می‌شن و قابل تایپ نیستن.</p>
+      <div class="card">
+        <h3 class="grp">کالا</h3>
+        <div class="grid">
+          <label class="req"><span>کد</span><select id="s-code"></select></label>
+          <label><span>نام کالا</span><input id="s-name" readonly tabindex="-1"></label>
+          <label><span>موجودی اولیه</span><input id="s-init" readonly tabindex="-1"></label>
+          <label><span>ورودی‌ها</span><input id="s-in" readonly tabindex="-1"></label>
+          <label><span>موجودی فروش</span><input id="s-sold" readonly tabindex="-1"></label>
+          <label><span>مانده</span><input id="s-left" readonly tabindex="-1"></label>
+        </div>
+        <h3 class="grp">فروش</h3>
+        <div class="grid">
+          <label class="req"><span>مبلغ</span><input id="s-price" inputmode="numeric" class="money" autocomplete="off"></label>
+          <label><span>واحد پول</span><select id="s-cur"><option>تومان</option><option>ریال</option><option>درهم</option><option>افغانی</option></select></label>
+          <label class="req"><span>تعداد</span><input id="s-qty" inputmode="numeric" class="num" autocomplete="off"></label>
+          <label class="req"><span>تاریخ (شمسی)</span>
+            <div class="datebox"><input id="s-date" inputmode="numeric" placeholder="1405/09/17" maxlength="10" autocomplete="off"><button type="button" class="calbtn" id="s-cal">تقویم</button><div id="cal" hidden></div></div></label>
+        </div>
+        <h3 class="grp">فروشنده</h3>
+        <div class="grid">
+          <label class="req"><span>نام فروشنده</span><select id="s-by"></select></label>
+          <label class="req"><span>شماره تماس فروشنده</span><input id="s-by-phone" inputmode="tel"></label>
+        </div>
+        <h3 class="grp">خریدار</h3>
+        <div class="grid">
+          <label class="req"><span>نام خریدار</span><input id="s-buyer" list="dl-names" autocomplete="off"></label>
+          <label class="req"><span>شماره تماس خریدار</span><input id="s-phone" inputmode="tel" list="dl-phones" autocomplete="off"></label>
+        </div>
+        <datalist id="dl-names"></datalist><datalist id="dl-phones"></datalist>
+        <div class="total"><small id="s-info"></small><span>جمع مبلغ: <b id="s-total">۰</b></span></div>
+        <div class="actions">
+          <button class="btn" id="s-submit">اضافه کردن</button>
+          <button class="btn ghost" id="s-cancel" type="button" hidden>انصراف از ویرایش</button>
+          <button class="btn ghost" id="s-new" type="button">خرید جدید</button>
+          <button class="btn ghost" id="s-prev" type="button">خرید با مشتری قبلی</button>
+        </div>
+        <p id="s-msg" class="hint" role="status"></p>
+      </div>
+    </section>
+
+    <!-- فروش‌ها -->
+    <section id="tab-sales" hidden>
+      <h1 class="page-title">فروش‌ها</h1>
+      <p class="page-sub">جستجو با تاریخ، کد، نام یا تلفن. هر فروش قابل ویرایش، حذف و چاپ فاکتور است.</p>
+      <div class="card">
+        <input id="sales-search" class="search" placeholder="جستجو (نام کالا، کد، تاریخ، خریدار، تلفن، فروشنده)">
+        <div class="tablewrap"><table>
+          <thead><tr><th>تاریخ</th><th>کد</th><th>نام کالا</th><th>مبلغ واحد</th><th>تعداد</th><th>جمع</th><th>فروشنده</th><th>تلفن فروشنده</th><th>خریدار</th><th>تلفن خریدار</th><th></th></tr></thead>
+          <tbody id="sales-rows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- مشتریان -->
+    <section id="tab-customers" hidden>
+      <h1 class="page-title">مشتریان</h1>
+      <p class="page-sub">از روی فروش‌ها ساخته می‌شه و با شماره تماس گروه‌بندی می‌شه.</p>
+      <div class="card">
+        <div class="inline-form"><input id="cust-search" class="search" placeholder="جستجو (نام یا تلفن)">
+          <select id="cust-sort" class="search"><option value="last">مرتب‌سازی: آخرین خرید</option><option value="count">بیشترین تعداد خرید</option><option value="sum">بیشترین مبلغ (تومان)</option><option value="name">نام</option></select></div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>نام</th><th>تلفن</th><th>تعداد خرید</th><th>تعداد اقلام</th><th>جمع مبلغ</th><th>آخرین خرید</th><th></th></tr></thead>
+          <tbody id="cust-rows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- تاریخچه -->
+    <section id="tab-history" hidden>
+      <h1 class="page-title">تاریخچه</h1>
+      <p class="page-sub">رویدادهای ثبت‌شده؛ امکان حذف موارد انتخابی وجود دارد.</p>
+      <div class="card">
+        <div class="inline-form"><input id="h-search" class="search" placeholder="جستجو (کد، شرح)"><select id="h-type" class="search"></select></div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>زمان</th><th>نوع</th><th>کد</th><th>شرح</th><th>تغییرات</th><th>ثبت‌کننده</th><th></th></tr></thead>
+          <tbody id="hist-rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- موجودی -->
+    <section id="tab-stock" hidden>
+      <h1 class="page-title">موجودی</h1>
+      <p class="page-sub">برای مرتب‌سازی روی عنوان ستون‌ها کلیک کن. امکان کاهش دستی موجودی هم وجود دارد.</p>
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <input id="search" class="search" placeholder="جستجو (نام، کد، کمد، ردیف)">
+        <div class="tablewrap"><table>
+          <thead><tr><th data-k="code">کد</th><th data-k="name">نام کالا</th><th data-k="cab">کمد</th><th data-k="row">ردیف</th><th data-k="price">مبلغ پیش‌فرض (تومان)</th><th data-k="init">موجودی اولیه</th><th data-k="in">ورودی</th><th data-k="sold">فروش رفته</th><th data-k="left">مانده</th><th>واحد پول</th><th>فروشنده / تامین‌کننده</th><th>تلفن فروشنده</th><th>تاریخ ورود</th><th>توضیحات</th><th>عملیات</th></tr></thead>
+          <tbody id="stock-rows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- کالا -->
+    <section id="tab-item" hidden>
+      <h1 class="page-title" id="item-title">افزودن کالا</h1>
+      <p class="page-sub">مشخصات کالا و اولین ورود موجودی در یک مرحله ثبت می‌شوند. کمد، ردیف و توضیحات اختیاری‌اند.</p>
+      <div class="card">
+        <div class="grid">
+          <label class="req"><span>کد کالا</span><input id="i-code" inputmode="numeric" class="digits" autocomplete="off"></label>
+          <label class="req"><span>نام کالا</span><input id="i-name" placeholder="نام کالا"></label>
+          <label><span>کمد (اختیاری)</span><input id="i-cab" inputmode="numeric" class="digits" autocomplete="off"></label>
+          <label><span>ردیف (اختیاری)</span><input id="i-row" inputmode="numeric" class="digits" autocomplete="off"></label>
+          <label class="req"><span>مبلغ</span><input id="i-price" inputmode="numeric" class="money" autocomplete="off"></label>
+          <label class="req"><span>واحد پول</span><select id="i-cur"><option>تومان</option><option>ریال</option><option>درهم</option><option>افغانی</option></select></label>
+          <label class="req"><span>تعداد</span><input id="i-qty" inputmode="numeric" class="digits" autocomplete="off"></label>
+          <label class="req"><span>تاریخ شمسی</span><div class="datebox"><input id="i-date" inputmode="numeric" placeholder="1405/09/18" maxlength="10"><button type="button" class="calbtn" id="i-cal">تقویم</button><div id="i-calbox" hidden></div></div></label>
+          <label class="req"><span>فروشنده</span><select id="i-supplier"></select></label>
+          <label class="req"><span>شماره تماس فروشنده</span><input id="i-supplier-phone" inputmode="tel"></label>
+        </div>
+        <label><span>توضیحات اضافه (اختیاری)</span><textarea id="i-notes" rows="3" placeholder="توضیحات مربوط به کالا یا خرید..."></textarea></label>
+        <div class="actions"><button class="btn" id="i-submit">ثبت کالا و موجودی</button><button class="btn ghost" id="i-cancel" type="button" hidden>انصراف</button></div>
+        <p id="i-msg" class="hint" role="status"></p>
+      </div>
+    </section>
+
+    <!-- فروشندگان -->
+    <section id="tab-salers" hidden>
+      <h1 class="page-title">فروشندگان</h1>
+      <p class="page-sub">با انتخاب نام فروشنده توی فرم فروش، شماره تماسش خودکار پر می‌شه.</p>
+      <div class="card">
+        <div class="grid">
+          <label class="req"><span>نام فروشنده</span><input id="v-name"></label>
+          <label class="req"><span>شماره تماس</span><input id="v-phone" inputmode="tel"></label>
+          <label><span>توضیحات (اختیاری)</span><input id="v-notes"></label>
+        </div>
+        <button class="btn" id="v-submit">افزودن فروشنده</button>
+        <p id="v-msg" class="hint" role="status"></p>
+      </div>
+      <div class="card"><div class="tablewrap"><table>
+        <thead><tr><th>نام</th><th>شماره تماس</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody id="salers-rows"></tbody>
+      </table></div></div>
+    </section>
+    <section id="tab-settings" hidden>
+      <h1 class="page-title">تنظیمات</h1>
+      <div class="card">
+        <h2>ظاهر برنامه</h2>
+        <div class="actions"><button class="btn" id="theme-dark">دارک مود</button><button class="btn ghost" id="theme-light">لایت مود</button></div>
+      </div>
+      <div class="card"><h2>پشتیبان‌گیری</h2><p class="page-sub">خروجی کامل فایل دیتابیس اکسل شامل کالاها، فروش‌ها، فروشندگان و تاریخچه.</p><button class="btn" id="export-db">خروجی گرفتن اکسل</button><p class="hint" id="export-msg"></p></div>
+      <div class="card"><h2>درباره سازنده</h2><p>این پنل مدیریتی توسط من ساخته شده :) اگر باگ پیدا کردین یا پیشنهادی داشتین و یا حتی مایل به همکاری بودین</p><p>شماره تماس: <b>09916672110</b></p><p>تلگرام: <b>still_bulking9999</b></p><small>اطلاعات سازنده ثابت است و قابل ویرایش نیست.</small></div>
+    </section>
+  </main>
+</div>
+<div id="invoice"></div>
+<script src="../static/app.js?v=10"></script>
+</body>
+</html>
